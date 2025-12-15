@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ref Command Guide</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#121a2a;
+      --text:#e7eefc;
+      --muted:#a7b4d1;
+      --accent:#4da3ff;
+      --danger:#ff4d4d;
+      --ok:#35d07f;
+      --border:rgba(255,255,255,.08);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:32px;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(77,163,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(53,208,127,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:28px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      border-radius:999px;color:var(--muted);font-size:13px
+    }
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+    .card{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-radius:16px;
+      padding:18px;
+    }
+    h2{margin:0 0 10px;font-size:18px}
+    p{margin:0 0 10px;color:var(--muted)}
+    code, pre{font-family:var(--mono);font-size:13px}
+    pre{
+      margin-top:10px;
+      padding:12px;
+      border-radius:12px;
+      background:rgba(0,0,0,.25);
+      border:1px solid var(--border);
+    }
+    .cmd{
+      display:flex;justify-content:space-between;gap:10px;
+      padding:12px;border:1px solid var(--border);
+      border-radius:14px;background:rgba(0,0,0,.18);
+      margin:10px 0;
+    }
+    .cmd .title{font-weight:700}
+    .syntax{
+      padding:6px 10px;border-radius:10px;
+      background:rgba(77,163,255,.12);
+      border:1px solid rgba(77,163,255,.25);
+      font-family:var(--mono)
+    }
+    .tag{font-size:12px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+<header>
+  <h1>Ref Command Guide</h1>
+  <div class="pill">Prefix: <code>--</code></div>
+</header>
+
+<div class="grid">
+<section class="card">
+
+<h2>Goal & Match Control</h2>
+
+<div class="cmd">
+  <div>
+    <div class="title">Toggle Goal Animation</div>
+    <div class="syntax">--goal</div>
+  </div>
+  <div class="tag">Plays / hides goal animation for everyone(Broken, Do not attempt)</div>
+</div>
+
+<h2 style="margin-top:16px">Ball Placement Commands</h2>
+
+<div class="cmd">
+  <div>
+    <div class="title">Kickoff</div>
+    <div class="syntax">--ko</div>
+  </div>
+  <div class="tag">Teleports ball to KickoffSpot</div>
+</div>
+
+<div class="cmd">
+  <div>
+    <div class="title">Penalty (Left / Right)</div>
+    <div class="syntax">--pen1 / --pen2</div>
+  </div>
+  <div class="tag">Moves ball to penalty spots</div>
+</div>
+
+<div class="cmd">
+  <div>
+    <div class="title">Corner Kicks</div>
+    <div class="syntax">--corner1 / --corner2 / --corner3 / --corner4</div>
+  </div>
+  <div class="tag">Moves ball to selected corner</div>
+</div>
+
+<div class="cmd">
+  <div>
+    <div class="title">Bring Ball to Ref</div>
+    <div class="syntax">--ball</div>
+  </div>
+  <div class="tag">Teleports ball to referee’s position</div>
+</div>
+
+<h2 style="margin-top:16px">Score Control</h2>
+
+<div class="cmd">
+  <div>
+    <div class="title">Set Score Text</div>
+    <div class="syntax">--setscore &lt;text&gt;</div>
+  </div>
+  <div class="tag">Updates scoreboard text for everyone</div>
+</div>
+
+<pre><code>Examples:
+--setscore USA 2 - 1 ENG
+--setscore HT: 1 - 0</code></pre>
+
+</section>
+
+<section class="card">
+<h2>Important Notes</h2>
+<ul>
+  <li>Commands are <b>Referee team only</b></li>
+  <li>All commands affect <b>everyone</b></li>
+  <li>Ball physics reset on teleport</li>
+  <li>Scoreboard & animations are server-controlled</li>
+</ul>
+
+<h2 style="margin-top:14px">Troubleshooting</h2>
+<ul>
+  <li>Check team name is exactly <code>Referee</code></li>
+  <li>Check part names match Workspace</li>
+  <li>Server scripts must be in <b>ServerScriptService</b></li>
+</ul>
+</section>
+</div>
+
+<footer>
+Referee Tools • Global Commands • Prefix <code>--</code>
+</footer>
+</div>
+</body>
+</html>
